@@ -1,0 +1,24 @@
+version: '3.8' # docker compose version
+
+services:
+  kafka:
+    image: confluentinc/cp-kafka:7.8.3        # official Confluent Kafka image, pinned to v7.8.3
+    container_name: Blanet-kafka                      # named so other services can reference it
+    ports:
+      - "9092:9092"                            # expose client port to local machine
+    environment:
+      KAFKA_KRAFT_MODE: 'true'                 # Kafka Raft mode — no ZooKeeper needed
+      CLUSTER_ID: 'V1-beeBlanet'
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller   # single node acts as both broker and controller
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:9093
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1   # dev only — use 3 in production
+      KAFKA_LISTENERS: PLAINTEXT://0.0.0.0:9092,CONTROLLER://0.0.0.0:9093
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://localhost:9092
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_LOG_DIRS: /tmp/kraft-combined-logs
+    volumes:
+      - kafka_kraft:/var/lib/kafka/data        # persist data across container restarts
+
+volumes:
+  kafka_kraft:
