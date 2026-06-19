@@ -102,4 +102,3 @@ class ClassifiedResultsListenerBuilder:
             on_classified_result=self.on_classified_result,
             consumer_config=self.consumer_config,
         )
-    

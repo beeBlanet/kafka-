@@ -4,10 +4,9 @@ Separates consumer wiring from domain decision logic.
 All listeners inherit from this base.
 """
 
-from abc import ABC, abstractmethod
-from typing import Callable, Dict, Optional
+from abc import ABC
 from kafka import KafkaConsumer
-from listeners.config import ConsumerConfig, ListenerConfig
+from listeners.config import ConsumerConfig
 import logging
 
 logger = logging.getLogger(__name__)
